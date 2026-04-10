@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Newsletter Subscribe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --card: #12121a;
+      --accent: #7c3aed;
+      --glow: #a855f7;
+      --text: #f1f0ff;
+      --muted: #6b6880;
+      --border: #2a2838;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      color: var(--text);
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    /* animated bg orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 400px; height: 400px; background: #7c3aed; top: -100px; left: -100px; animation-delay: 0s; }
+    .orb-2 { width: 300px; height: 300px; background: #2563eb; bottom: -80px; right: -80px; animation-delay: -3s; }
+    .orb-3 { width: 200px; height: 200px; background: #db2777; top: 50%; right: 20%; animation-delay: -5s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.08); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2.8rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 0 60px rgba(124,58,237,0.12), 0 24px 48px rgba(0,0,0,0.4);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--glow);
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+    }
+
+    .badge .pulse {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--glow);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+      background: linear-gradient(135deg, #f1f0ff 30%, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 2.2rem;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .perks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.82rem;
+      color: #c4b5fd;
+    }
+
+    .perk::before {
+      content: '✦';
+      color: var(--glow);
+      font-size: 0.65rem;
+    }
+
+    .field { margin-bottom: 1rem; }
+
+    label {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input::placeholder { color: var(--muted); }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.2);
+    }
+
+    .frequency {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .freq-btn {
+      flex: 1;
+      min-width: 80px;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .freq-btn.selected, .freq-btn:hover {
+      border-color: var(--accent);
+      color: var(--glow);
+      background: rgba(124,58,237,0.1);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.95rem;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(124,58,237,0.5);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn .shimmer {
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      animation: shimmer 2.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    .privacy {
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    /* Success */
+    .success { display: none; text-align: center; padding: 1rem 0; }
+    .success .icon { font-size: 3rem; margin-bottom: 1rem; animation: pop 0.4s ease; }
+    @keyframes pop {
+      0%   { transform: scale(0); }
+      70%  { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .success h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f1f0ff 30%, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .success p { color: var(--muted); font-family: 'Space Mono', monospace; font-size: 0.8rem; line-height: 1.6; }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.6rem; }
+      h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="card">
+  <div id="formSection">
+    <div class="badge"><span class="pulse"></span> Now Live</div>
+    <h1>Stay in the loop.</h1>
+    <p class="sub">Weekly insights on design, dev & AI — no spam, ever.</p>
+
+    <div class="perks">
+      <div class="perk">Curated articles & tutorials</div>
+      <div class="perk">Early access to new tools</div>
+      <div class="perk">Exclusive community drops</div>
+    </div>
+
+    <form id="nlForm" novalidate>
+      <div class="field">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Jane Doe" required/>
+      </div>
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jane@example.com" required/>
+      </div>
+
+      <label style="margin-bottom:0.5rem;display:block;">Frequency</label>
+      <div class="frequency" id="freqGroup">
+        <button type="button" class="freq-btn selected" data-val="weekly">Weekly</button>
+        <button type="button" class="freq-btn" data-val="biweekly">Bi-weekly</button>
+        <button type="button" class="freq-btn" data-val="monthly">Monthly</button>
+      </div>
+
+      <button type="submit" class="btn">
+        <span class="shimmer"></span>
+        Subscribe Now ✦
+      </button>
+    </form>
+
+    <p class="privacy">🔒 No spam. Unsubscribe anytime.</p>
+  </div>
+
+  <div class="success" id="successSection">
+    <div class="icon">✦</div>
+    <h2>You're in!</h2>
+    <p>Welcome aboard. Check your inbox for a confirmation. Your first issue lands soon.</p>
+  </div>
+</div>
+
+<script>
+  // Frequency toggle
+  document.querySelectorAll('.freq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+  });
+
+  // Submit
+  document.getElementById('nlForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    if (!email) return;
+    const form = document.getElementById('formSection');
+    const success = document.getElementById('successSection');
+    form.style.transition = 'opacity 0.3s';
+    form.style.opacity = '0';
+    setTimeout(() => {
+      form.style.display = 'none';
+      success.style.display = 'block';
+    }, 300);
+  });
+</script>
+
+</body>
+</html>
